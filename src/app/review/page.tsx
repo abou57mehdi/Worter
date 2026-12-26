@@ -255,7 +255,7 @@ function ReviewContent() {
               No items were due in this scope.
             </p>
           ) : (
-            <div className="grid grid-cols-3 gap-2 rounded-xl bg-[var(--surface-subtle)] p-3 text-center">
+            <div className="grid grid-cols-3 gap-2 bg-[var(--surface-subtle)] p-3 text-center">
               <div>
                 <div className="text-lg font-bold">{stats.reviewed}</div>
                 <div className="text-[11px] text-[var(--muted)]">Reviews</div>
@@ -359,7 +359,7 @@ function ReviewContent() {
                 className="card-3d flashcard-face col-start-1 row-start-1 flex flex-col p-6 space-y-5 backface-hidden"
               >
                 <div className="flex items-center justify-between">
-                  <span className="rounded-[10px] bg-[var(--surface-subtle)] px-2 py-0.5 text-[11px] font-extrabold uppercase text-[var(--muted)]">
+                  <span className="bg-[var(--surface-subtle)] px-2 py-0.5 text-[11px] font-extrabold uppercase text-[var(--muted)]">
                     {reverseDirection ? 'EN → DE' : 'DE → EN'} · {item.type}
                   </span>
                   {item.pos && (
@@ -405,7 +405,7 @@ function ReviewContent() {
                 className="card-3d flashcard-face col-start-1 row-start-1 flex flex-col p-6 space-y-4 backface-hidden rotate-y-180"
               >
                 <div className="flex items-center justify-between">
-                  <span className="rounded-[10px] bg-[var(--surface-subtle)] px-2 py-0.5 text-[11px] font-extrabold uppercase text-[var(--muted)]">
+                  <span className="bg-[var(--surface-subtle)] px-2 py-0.5 text-[11px] font-extrabold uppercase text-[var(--muted)]">
                     {reverseDirection ? 'EN → DE' : 'DE → EN'} · {item.type}
                   </span>
                   {item.pos && (
@@ -468,7 +468,7 @@ function ReviewContent() {
         ) : (
           <section className="card-3d p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="rounded-[10px] bg-[var(--accent-soft)] text-[var(--accent-text)] px-2 py-0.5 text-[11px] font-extrabold uppercase">
+              <span className="bg-[var(--accent-soft)] text-[var(--accent-text)] px-2 py-0.5 text-[11px] font-extrabold uppercase">
                 Fill in the blank
               </span>
               {item.pos && (
@@ -495,7 +495,7 @@ function ReviewContent() {
                   placeholder="Type the missing German word…"
                   autoCapitalize="none"
                   autoCorrect="off"
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                  className="w-full border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
                 />
                 <div className="flex gap-2">
                   <button
@@ -523,7 +523,7 @@ function ReviewContent() {
             ) : (
               <div className="space-y-3 border-t border-[var(--border)] pt-3">
                 <div
-                  className={`flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium ${
+                  className={`flex items-center gap-2 px-3 py-2.5 text-sm font-medium ${
                     clozeFeedback.correct
                       ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                       : 'bg-red-500/10 text-red-600 dark:text-red-400'
@@ -575,7 +575,7 @@ function ReviewContent() {
                 review_direction: reverseDirection ? 'de_en' : 'en_de',
               })
             }
-            className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[var(--border)] px-3 py-1.5 text-xs font-extrabold hover:border-[var(--border-strong)] cursor-pointer"
+            className="inline-flex items-center gap-1.5 border-2 border-[var(--border)] px-3 py-1.5 text-xs font-extrabold hover:border-[var(--border-strong)] cursor-pointer"
           >
             <ArrowLeftRight className="h-3.5 w-3.5" />
             {reverseDirection ? 'EN → DE' : 'DE → EN'}
@@ -599,7 +599,7 @@ function ReviewContent() {
                 key={value}
                 type="button"
                 onClick={() => setScope(value)}
-                className={`rounded-xl border-2 px-3 py-2 text-xs font-extrabold transition-colors cursor-pointer ${
+                className={`border-2 px-3 py-2 text-xs font-extrabold transition-colors cursor-pointer ${
                   scope === value
                     ? 'bg-[var(--accent-soft)] text-[var(--accent-text)] border-[var(--accent)]'
                     : 'bg-[var(--surface)] border-[var(--border)] hover:border-[var(--border-strong)]'
@@ -619,7 +619,7 @@ function ReviewContent() {
             <select
               value={effectiveShowId}
               onChange={(e) => setSelectedShowId(e.target.value)}
-              className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm"
+              className="w-full border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm"
             >
               {shows.length === 0 && <option value="">No shows yet</option>}
               {shows.map((s) => (
@@ -639,7 +639,7 @@ function ReviewContent() {
             <select
               value={effectiveEpisodeId}
               onChange={(e) => setSelectedEpisodeId(e.target.value)}
-              className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm"
+              className="w-full border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm"
             >
               {episodes.length === 0 && (
                 <option value="">No episodes yet</option>
@@ -672,7 +672,7 @@ function ReviewContent() {
                 key={value}
                 type="button"
                 onClick={() => setMode(value)}
-                className={`rounded-xl border-2 px-3 py-2 text-xs font-extrabold transition-colors cursor-pointer ${
+                className={`border-2 px-3 py-2 text-xs font-extrabold transition-colors cursor-pointer ${
                   mode === value
                     ? 'bg-[var(--accent-soft)] text-[var(--accent-text)] border-[var(--accent)]'
                     : 'bg-[var(--surface)] border-[var(--border)] hover:border-[var(--border-strong)]'

@@ -43,7 +43,7 @@ function Highlighted({ text }: { text: string }) {
 
 function ExampleRow({ de, en }: GrammarExample) {
   return (
-    <li className="flex items-center gap-3 rounded-xl bg-[var(--surface-subtle)] px-3 py-2">
+    <li className="flex items-center gap-3 bg-[var(--surface-subtle)] px-3 py-2">
       <SpeakButton text={stripMarkup(de).replace(' → ', ', ')} />
       <div className="min-w-0">
         <div lang="de" className="text-lg font-black leading-snug">
@@ -306,7 +306,7 @@ function Lesson({ lesson }: { lesson: GrammarLesson }) {
         {feedback && (
             <div
               role="status"
-              className={`flex items-start gap-2.5 rounded-xl px-3 py-3 text-sm ${
+              className={`flex items-start gap-2.5 px-3 py-3 text-sm ${
                 feedback.correct
                   ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                   : 'bg-red-500/10 text-red-600 dark:text-red-400'

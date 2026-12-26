@@ -16,10 +16,10 @@
   --muted: #777777;
 
   /* accent: 3D face + darker bottom edge */
-  --accent: #ffb820;
-  --accent-edge: #d99400;
-  --accent-fg: #3a2800;
-  --accent-soft: #fff1cc;
+  --accent: #ffe39a;
+  --accent-edge: #efc75c;
+  --accent-fg: #4a3500;
+  --accent-soft: #fff8e3;
   /* AA-passing amber for accent-colored text on --bg (the face amber is too light) */
   --accent-text: #855600;
 
@@ -28,16 +28,16 @@
   --focus: #1cb0f6;
 
   /* rating keys: face + edge (never color alone — always icon + label) */
-  --again: #ff4b4b; --again-edge: #ea2b2b;
+  --again: #d13b3b; --again-edge: #ea2b2b;
   --hard:  #ff9600; --hard-edge:  #cc7800;
   --good:  #58cc02; --good-edge:  #58a700;
   --easy:  #1cb0f6; --easy-edge:  #1899d6;
 
   /* shape */
-  --r-btn: 14px;
-  --r-card: 20px;
-  --r-chip: 10px;
-  --r-pill: 999px;
+  --r-btn: 0;
+  --r-card: 0;
+  --r-chip: 0;
+  --r-pill: 0;
 
   /* legacy aliases still referenced across components */
   --surface-subtle: var(--surface-2);
@@ -45,8 +45,8 @@
   --border-strong: #cfcfcf;
   --text-secondary: #555555;
   --muted-light: #a8a8a8;
-  --accent-hover: #f0a800;
-  --accent-border: #ffd980;
+  --accent-hover: #ffdb7d;
+  --accent-border: #fbe6ae;
 
   /* noun genders: always shown together with the article itself */
   --gender-m: #1467b8;
@@ -64,9 +64,9 @@
   --text: #f1f7fb;
   --muted: #8aa0ad;
 
-  --accent: #ffb820;
-  --accent-edge: #c48600;
-  --accent-fg: #2a1d00;
+  --accent: #ffe39a;
+  --accent-edge: #efc75c;
+  --accent-fg: #4a3500;
   --accent-soft: rgba(255, 184, 32, 0.16);
   --accent-text: #ffc84a;
 
@@ -79,7 +79,7 @@
   --border-strong: #4d5f6a;
   --text-secondary: #c8d4dc;
   --muted-light: #5d7280;
-  --accent-hover: #f0a800;
+  --accent-hover: #ffdb7d;
   --accent-border: #5f4c1c;
 
   --gender-m: #6cc0ff;
@@ -104,14 +104,13 @@ body {
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); }
 ::-webkit-scrollbar-thumb:hover { background: var(--muted-light); }
 
 /* Focus ring */
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
-  border-radius: 6px;
 }
 
 /* Smooth transitions on interactive elements */
@@ -202,7 +201,7 @@ button, a, input, select, textarea {
   border-color: var(--focus);
 }
 
-/* Rating keys: solid face, white text, 4px darker edge, icon + label + interval */
+/* Rating keys: light face, dark text, 4px darker edge, icon + label + interval */
 .rate-key {
   display: flex;
   flex-direction: column;
@@ -212,7 +211,7 @@ button, a, input, select, textarea {
   border: 0;
   border-radius: var(--r-btn);
   background: var(--rk);
-  color: #ffffff;
+  color: var(--rk-fg);
   font-weight: 800;
   font-size: 12px;
   text-transform: uppercase;
@@ -239,10 +238,10 @@ button, a, input, select, textarea {
   text-transform: none;
   opacity: 0.85;
 }
-.rate-again { --rk: var(--again); --rk-edge: var(--again-edge); }
-.rate-hard  { --rk: var(--hard);  --rk-edge: var(--hard-edge); }
-.rate-good  { --rk: var(--good);  --rk-edge: var(--good-edge); }
-.rate-easy  { --rk: var(--easy);  --rk-edge: var(--easy-edge); }
+.rate-again { --rk: #ffd0d0; --rk-edge: #f2a7a7; --rk-fg: #7d1f1f; }
+.rate-hard  { --rk: #ffe2bd; --rk-edge: #f2c388; --rk-fg: #6d3f00; }
+.rate-good  { --rk: #cdf0b3; --rk-edge: #a3d67b; --rk-fg: #234a06; }
+.rate-easy  { --rk: #cdeafb; --rk-edge: #97cfee; --rk-fg: #0c4a6b; }
 
 .gender-m { color: var(--gender-m); }
 .gender-f { color: var(--gender-f); }
@@ -256,7 +255,6 @@ button, a, input, select, textarea {
   justify-content: center;
   width: 68px;
   height: 64px;
-  border-radius: 50%;
   background: var(--border);
   color: var(--muted);
   box-shadow: 0 6px 0 var(--border-strong);
@@ -268,9 +266,9 @@ button, a, input, select, textarea {
   box-shadow: 0 6px 0 var(--accent-edge);
 }
 .lesson-node-due {
-  background: var(--easy);
-  color: #ffffff;
-  box-shadow: 0 6px 0 var(--easy-edge);
+  background: #cdeafb;
+  color: #0c4a6b;
+  box-shadow: 0 6px 0 #97cfee;
 }
 .group:hover .lesson-node { filter: brightness(1.05); }
 .group:active .lesson-node {
@@ -315,7 +313,7 @@ button, a, input, select, textarea {
   position: relative;
   height: 100%;
   border-radius: var(--r-pill);
-  background: var(--accent);
+  background: var(--accent-edge);
   transition: width 0.3s ease;
 }
 .progress-3d-fill::after {
