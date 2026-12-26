@@ -11,6 +11,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
+import { CategoriesCard } from '@/components/CategoriesCard';
 import { CoreWordsCard } from '@/components/CoreWordsCard';
 import { useVocab } from '@/components/VocabProvider';
 import { RECENT_ITEM_LIMIT } from '@/lib/db';
@@ -20,7 +21,7 @@ import {
 } from '@/lib/translation-cache';
 import { GermanWord, NounForms } from '@/components/German';
 import { canonicalText } from '@/lib/german';
-import { isLooseCoreItem } from '@/lib/core';
+import { getWordGroup, WORD_GROUP_NAMES } from '@/lib/core';
 import type { Gender, ItemKind, TranslationResult } from '@/types/vocab';
 
 const MAX_LEN = 300;
@@ -363,6 +364,7 @@ export default function CapturePage() {
       </div>
 
       <CoreWordsCard />
+      <CategoriesCard />
 
       {/* Recent items */}
       <div className="space-y-2">
@@ -384,6 +386,7 @@ export default function CapturePage() {
             {recentItems.map((item) => {
               const showName = item.show_id ? showById.get(item.show_id) : null;
               const epLabel = item.episode_id ? episodeById.get(item.episode_id) : null;
+              const wordGroup = getWordGroup(item);
               return (
                 <li
                   key={item.id}
@@ -409,7 +412,7 @@ export default function CapturePage() {
                     </p>
                   </div>
                   <span className="shrink-0 text-[11px] text-right" style={{ color: 'var(--muted-light)' }}>
-                    {showName ? `${showName}${epLabel ? ` · ${epLabel}` : ''}` : isLooseCoreItem(item) ? 'Daily words' : 'Uncategorized'}
+                    {showName ? `${showName}${epLabel ? ` · ${epLabel}` : ''}` : wordGroup ? WORD_GROUP_NAMES[wordGroup] : 'Uncategorized'}
                   </span>
                 </li>
               );
