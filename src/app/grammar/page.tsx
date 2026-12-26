@@ -6,7 +6,7 @@ import { AppShell } from '@/components/AppShell';
 import { useGrammarProgress } from '@/components/useGrammarProgress';
 import { useVocab } from '@/components/VocabProvider';
 import { getLessonStatus } from '@/lib/grammar';
-import { GRAMMAR_LESSONS, UPCOMING_LESSONS } from '@/lib/grammar-lessons';
+import { GRAMMAR_LESSONS } from '@/lib/grammar-lessons';
 
 const OFFSETS = ['ml-0', 'ml-8', 'ml-14', 'ml-8'];
 
@@ -95,10 +95,6 @@ export default function GrammarPage() {
           );
         })}
       </ol>
-
-      <p className="px-1 text-xs text-[var(--muted)]">
-        <strong>Coming later:</strong> {UPCOMING_LESSONS.join(' · ')}
-      </p>
     </AppShell>
   );
 }

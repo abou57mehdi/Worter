@@ -35,15 +35,6 @@ export interface GrammarLesson {
   libraryWords: string[];
 }
 
-export const UPCOMING_LESSONS = [
-  'Regular verbs',
-  'Word order',
-  'Nicht, kein and questions',
-  'Den and einen (the accusative)',
-  'Können, müssen, möchte',
-  'Talking about the past',
-];
-
 const DER_DIE_DAS = ['der', 'die', 'das'];
 
 export const GRAMMAR_LESSONS: GrammarLesson[] = [
@@ -298,6 +289,402 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
       { id: 'type-hat', prompt: 'Er ____ Durst.', en: 'He is thirsty.', answer: 'hat', why: 'You “have” thirst, and er goes with hat.' },
       { id: 'type-haben', prompt: 'Wir ____ eine Wohnung.', en: 'We have a flat.', answer: 'haben', why: 'Wir goes with haben.' },
       { id: 'type-habt', prompt: 'Ihr ____ Zeit.', en: 'You all have time.', answer: 'habt', why: 'Ihr goes with habt.' },
+    ],
+  },
+  {
+    id: 'regular-verbs',
+    title: 'Regular verbs',
+    subtitle: 'One set of endings for most verbs',
+    libraryWords: ['mache', 'machst', 'macht', 'wohne', 'wohnst', 'wohnt', 'lerne', 'lernst', 'lernt', 'komme', 'kommst', 'kommt'],
+    cards: [
+      {
+        title: 'Swap the ending',
+        body: 'Most verbs end in -en. Take that off and add the ending for each person. Machen means “to do” or “to make”.',
+        examples: [
+          { de: 'ich mach**e**', en: 'I do' },
+          { de: 'du mach**st**', en: 'you do' },
+          { de: 'er, sie, es mach**t**', en: 'he, she, it does' },
+          { de: 'wir, sie, Sie mach**en**', en: 'we, they, you (polite) do' },
+          { de: 'ihr mach**t**', en: 'you all do' },
+        ],
+      },
+      {
+        title: 'Use it everywhere',
+        body: 'The same endings work for hundreds of verbs.',
+        examples: [
+          { de: 'Ich lern**e** Deutsch.', en: 'I learn German.' },
+          { de: 'Du wohn**st** in Berlin.', en: 'You live in Berlin.' },
+          { de: 'Sie trink**t** Kaffee.', en: 'She drinks coffee.' },
+        ],
+      },
+      {
+        title: 'Only one present tense',
+        body: 'German has no “I am learning”. The simple form covers both.',
+        examples: [
+          { de: 'Ich **lerne**.', en: 'I learn. / I am learning.' },
+          { de: 'Was **machst** du?', en: 'What are you doing?' },
+        ],
+      },
+      {
+        title: 'An extra e',
+        body: 'When the part before -en ends in t or d, put an e before -st and -t. It is easier to say.',
+        examples: [
+          { de: 'du arbeit**est**', en: 'you work' },
+          { de: 'er arbeit**et**', en: 'he works' },
+          { de: 'sie find**et**', en: 'she finds' },
+        ],
+      },
+      {
+        title: 'Some change a vowel',
+        body: 'It only happens with du and with er, sie, es. The other forms stay regular.',
+        examples: [
+          { de: 'ich spreche → er spr**i**cht', en: 'I speak → he speaks' },
+          { de: 'ich fahre → er f**ä**hrt', en: 'I drive → he drives' },
+          { de: 'ich esse → er **i**sst', en: 'I eat → he eats' },
+        ],
+      },
+    ],
+    exercises: [
+      { id: 'ich-lerne', prompt: 'Ich ____ Deutsch.', en: 'I learn German.', answer: 'lerne', options: ['lerne', 'lernst', 'lernt'], why: 'Ich takes -e.' },
+      { id: 'du-wohnst', prompt: 'Du ____ in Berlin.', en: 'You live in Berlin.', answer: 'wohnst', options: ['wohne', 'wohnst', 'wohnt'], why: 'Du takes -st.' },
+      { id: 'sie-trinkt', prompt: 'Anna ____ Kaffee.', en: 'Anna drinks coffee.', answer: 'trinkt', options: ['trinke', 'trinkst', 'trinkt'], why: 'Anna is “she”, so -t.' },
+      { id: 'wir-spielen', prompt: 'Wir ____ Fußball.', en: 'We play football.', answer: 'spielen', options: ['spiele', 'spielt', 'spielen'], why: 'Wir takes -en.' },
+      { id: 'ihr-kommt', prompt: 'Ihr ____ aus Spanien.', en: 'You all come from Spain.', answer: 'kommt', options: ['kommt', 'kommen', 'kommst'], why: 'Ihr takes -t.' },
+      { id: 'er-arbeitet', prompt: 'Er ____ heute.', en: 'He is working today.', answer: 'arbeitet', options: ['arbeite', 'arbeitt', 'arbeitet'], why: 'Arbeit- ends in t, so add an extra e: arbeitet.' },
+      { id: 'er-spricht', prompt: 'Er ____ Deutsch.', en: 'He speaks German.', answer: 'spricht', options: ['sprecht', 'spricht', 'spreche'], why: 'Sprechen changes e to i with er: spricht.' },
+      { id: 'ich-spreche', prompt: 'Ich ____ Englisch.', en: 'I speak English.', answer: 'spreche', options: ['spreche', 'spriche', 'spricht'], why: 'The vowel never changes with ich.' },
+      { id: 'sie-faehrt', prompt: 'Sie ____ nach Hamburg.', en: 'She is driving to Hamburg.', answer: 'fährt', options: ['fahrt', 'fährt', 'fahre'], why: 'Fahren changes a to ä with sie (she): fährt.' },
+      { id: 'am-learning', prompt: '____', en: 'I am learning.', answer: 'Ich lerne.', options: ['Ich lerne.', 'Ich bin lernen.'], why: 'There is only one present tense, with no word for “am”.' },
+      { id: 'type-mache', prompt: 'Ich ____ Kaffee.', en: 'I make coffee. (machen)', answer: 'mache', why: 'Ich takes -e: mache.' },
+      { id: 'type-machst', prompt: 'Was ____ du?', en: 'What are you doing? (machen)', answer: 'machst', why: 'Du takes -st: machst.' },
+      { id: 'type-kommt', prompt: 'Paul ____ aus Berlin.', en: 'Paul comes from Berlin. (kommen)', answer: 'kommt', why: 'Paul is “he”, so -t: kommt.' },
+      { id: 'type-wohnen', prompt: 'Wir ____ hier.', en: 'We live here. (wohnen)', answer: 'wohnen', why: 'Wir takes -en: wohnen.' },
+      { id: 'type-arbeitest', prompt: 'Du ____ viel.', en: 'You work a lot. (arbeiten)', answer: 'arbeitest', why: 'Arbeit- ends in t, so add an extra e: arbeitest.' },
+    ],
+  },
+  {
+    id: 'word-order',
+    title: 'Word order',
+    subtitle: 'The verb comes second',
+    libraryWords: ['heute', 'morgen', 'jetzt'],
+    cards: [
+      {
+        title: 'The verb is number two',
+        body: 'In a normal sentence, the verb is always the second part.',
+        examples: [
+          { de: 'Ich **trinke** Kaffee.', en: 'I drink coffee.' },
+          { de: 'Mein Bruder **wohnt** hier.', en: 'My brother lives here.' },
+        ],
+      },
+      {
+        title: 'Starting with a time',
+        body: 'You can put another part first. The verb stays second, so the person moves behind it.',
+        examples: [
+          { de: 'Ich **lerne** heute.', en: 'I am learning today.' },
+          { de: 'Heute **lerne** ich.', en: 'Today I am learning.' },
+          { de: 'Am Montag **arbeite** ich.', en: 'On Monday I work.' },
+        ],
+      },
+      {
+        title: 'When before where',
+        body: 'Say the time first, then the place. English often does the opposite.',
+        examples: [
+          { de: 'Ich fahre **morgen** nach Berlin.', en: 'I am going to Berlin tomorrow.' },
+          { de: 'Wir sind **heute** hier.', en: 'We are here today.' },
+        ],
+      },
+      {
+        title: 'Und, aber, oder',
+        body: 'These mean “and”, “but” and “or”. They don’t count as a part, so normal order follows.',
+        examples: [
+          { de: 'Ich bin müde, **aber** ich lerne.', en: 'I am tired, but I am learning.' },
+          { de: 'Er kocht **und** sie liest.', en: 'He cooks and she reads.' },
+        ],
+      },
+    ],
+    exercises: [
+      { id: 'heute', prompt: 'Heute ____ Deutsch.', en: 'Today I am learning German.', answer: 'lerne ich', options: ['lerne ich', 'ich lerne'], why: 'Heute is first, so the verb comes next.' },
+      { id: 'morgen', prompt: 'Morgen ____ Fußball.', en: 'Tomorrow we are playing football.', answer: 'spielen wir', options: ['wir spielen', 'spielen wir'], why: 'Morgen is first, so the verb comes next.' },
+      { id: 'montag', prompt: 'Am Montag ____ Anna.', en: 'On Monday Anna works.', answer: 'arbeitet', options: ['arbeitet', 'arbeiten', 'arbeite'], why: 'Am Montag is one part. Then comes the verb, which matches Anna.' },
+      { id: 'normal', prompt: '____ Kaffee.', en: 'I drink coffee.', answer: 'Ich trinke', options: ['Ich trinke', 'Ich Kaffee trinke'], why: 'The verb goes straight after ich.' },
+      { id: 'bruder', prompt: 'Mein Bruder ____.', en: 'My brother lives here.', answer: 'wohnt hier', options: ['hier wohnt', 'wohnt hier'], why: 'Mein Bruder is the first part, so the verb comes next.' },
+      { id: 'time-place', prompt: 'Ich fahre ____.', en: 'I am going to Berlin tomorrow.', answer: 'morgen nach Berlin', options: ['morgen nach Berlin', 'nach Berlin morgen'], why: 'Time comes before place.' },
+      { id: 'time-place-2', prompt: 'Wir sind ____.', en: 'We are here today.', answer: 'heute hier', options: ['hier heute', 'heute hier'], why: 'Time comes before place.' },
+      { id: 'aber', prompt: 'Ich bin müde, aber ____.', en: 'I am tired, but I am learning.', answer: 'ich lerne', options: ['lerne ich', 'ich lerne'], why: 'Aber doesn’t count as a part, so normal order follows.' },
+      { id: 'und', prompt: 'Er kocht und ____.', en: 'He cooks and she reads.', answer: 'sie liest', options: ['sie liest', 'liest sie'], why: 'Und doesn’t count as a part, so normal order follows.' },
+      { id: 'jetzt', prompt: '____', en: 'Now I am going home.', answer: 'Jetzt gehe ich nach Hause.', options: ['Jetzt ich gehe nach Hause.', 'Jetzt gehe ich nach Hause.'], why: 'Jetzt is first, so the verb comes next.' },
+      { id: 'type-lerne', prompt: 'Heute ____ ich.', en: 'Today I am learning. (lernen)', answer: 'lerne', why: 'The verb is second and matches ich: lerne.' },
+      { id: 'type-ich', prompt: 'Jetzt trinke ____ Kaffee.', en: 'Now I am drinking coffee.', answer: 'ich', why: 'The person moves behind the verb.' },
+      { id: 'type-wir', prompt: 'Morgen kochen ____.', en: 'Tomorrow we are cooking.', answer: 'wir', why: 'The person moves behind the verb.' },
+      { id: 'type-aber', prompt: 'Das Haus ist alt, ____ schön.', en: 'The house is old but beautiful.', answer: 'aber', why: 'Aber means “but”.' },
+      { id: 'type-und', prompt: 'Anna ____ Paul sind hier.', en: 'Anna and Paul are here.', answer: 'und', why: 'Und means “and”.' },
+    ],
+  },
+  {
+    id: 'nicht-kein',
+    title: 'Nicht, kein and questions',
+    subtitle: 'Saying no and asking things',
+    libraryWords: ['nicht', 'kein', 'keine'],
+    cards: [
+      {
+        title: 'Nicht means “not”',
+        body: 'It goes after the verb. German has no word for the English “do” in “don’t”.',
+        examples: [
+          { de: 'Ich bin **nicht** müde.', en: 'I am not tired.' },
+          { de: 'Das ist **nicht** gut.', en: 'That is not good.' },
+          { de: 'Er kommt **nicht**.', en: 'He is not coming.' },
+        ],
+      },
+      {
+        title: 'Kein means “not a” or “no”',
+        body: 'Use it before a noun that would have ein, or no article at all. It takes the same endings as ein.',
+        examples: [
+          { de: 'Das ist {n|kein} Problem.', en: 'That is no problem.' },
+          { de: 'Ich habe {f|keine} Zeit.', en: 'I have no time.' },
+          { de: 'Wir haben **keine** Kinder.', en: 'We have no children.' },
+        ],
+      },
+      {
+        title: 'Yes or no questions',
+        body: 'Put the verb first, then the person.',
+        examples: [
+          { de: '**Wohnst** du hier?', en: 'Do you live here?' },
+          { de: '**Ist** das dein Auto?', en: 'Is that your car?' },
+        ],
+      },
+      {
+        title: 'Question words',
+        body: 'They come first, and the verb is second as usual. Careful: wer is “who” and wo is “where”.',
+        examples: [
+          { de: '**Wer** ist das?', en: 'Who is that?' },
+          { de: '**Wo** wohnst du?', en: 'Where do you live?' },
+          { de: '**Was** machst du?', en: 'What are you doing?' },
+          { de: '**Wann** kommt er?', en: 'When is he coming?' },
+          { de: '**Warum** lernst du Deutsch?', en: 'Why are you learning German?' },
+        ],
+      },
+    ],
+    exercises: [
+      { id: 'nicht-muede', prompt: 'Ich bin ____ müde.', en: 'I am not tired.', answer: 'nicht', options: ['nicht', 'kein', 'keine'], why: 'Müde is not a noun, so nicht.' },
+      { id: 'keine-zeit', prompt: 'Ich habe ____ Zeit.', en: 'I have no time.', answer: 'keine', options: ['nicht', 'kein', 'keine'], why: 'Zeit is a die word, so keine.' },
+      { id: 'kein-auto', prompt: 'Wir haben ____ Auto.', en: 'We don’t have a car.', answer: 'kein', options: ['nicht', 'kein', 'keine'], why: 'Auto is a das word, so kein.' },
+      { id: 'keine-kinder', prompt: 'Sie haben ____ Kinder.', en: 'They have no children.', answer: 'keine', options: ['kein', 'keine', 'nicht'], why: 'In the plural it is always keine.' },
+      { id: 'kommt-nicht', prompt: 'Er ____.', en: 'He is not coming.', answer: 'kommt nicht', options: ['nicht kommt', 'kommt nicht'], why: 'Nicht goes after the verb.' },
+      { id: 'wer', prompt: '____ ist das?', en: 'Who is that?', answer: 'Wer', options: ['Wer', 'Wo', 'Was'], why: 'Wer means “who”, even though it sounds like “where”.' },
+      { id: 'wo', prompt: '____ ist das Buch?', en: 'Where is the book?', answer: 'Wo', options: ['Wer', 'Wo', 'Wann'], why: 'Wo means “where”.' },
+      { id: 'wann', prompt: '____ kommst du?', en: 'When are you coming?', answer: 'Wann', options: ['Warum', 'Wann', 'Was'], why: 'Wann means “when”.' },
+      { id: 'yes-no', prompt: '____', en: 'Do you live here?', answer: 'Wohnst du hier?', options: ['Du wohnst hier?', 'Wohnst du hier?', 'Tust du hier wohnen?'], why: 'The verb goes first, with no word for “do”.' },
+      { id: 'wo-order', prompt: 'Wo ____?', en: 'Where do you live?', answer: 'wohnst du', options: ['du wohnst', 'wohnst du'], why: 'After a question word comes the verb.' },
+      { id: 'type-nicht', prompt: 'Das ist ____ gut.', en: 'That is not good.', answer: 'nicht', why: 'Gut is not a noun, so nicht.' },
+      { id: 'type-kein', prompt: 'Das ist ____ Problem.', en: 'That is no problem. (das Problem)', answer: 'kein', why: 'Problem is a das word, so kein.' },
+      { id: 'type-keine', prompt: 'Ich habe ____ Schwester.', en: 'I don’t have a sister. (die Schwester)', answer: 'keine', why: 'Schwester is a die word, so keine.' },
+      { id: 'type-was', prompt: '____ ist das?', en: 'What is that?', answer: 'was', why: 'Was means “what”.' },
+      { id: 'type-warum', prompt: '____ lernst du Deutsch?', en: 'Why are you learning German?', answer: 'warum', why: 'Warum means “why”.' },
+    ],
+  },
+  {
+    id: 'akkusativ',
+    title: 'Den and einen',
+    subtitle: 'When der changes (the accusative)',
+    libraryWords: ['einen', 'keinen', 'meinen', 'mich', 'dich'],
+    cards: [
+      {
+        title: 'Who does it, who gets it',
+        body: 'Der is for the one doing something. When something is done to a der word, der becomes den.',
+        examples: [
+          { de: '{m|Der} Hund schläft.', en: 'The dog is sleeping.' },
+          { de: 'Ich sehe {m|den} Hund.', en: 'I see the dog.' },
+        ],
+      },
+      {
+        title: 'Only der changes',
+        body: 'Die, das and the plural stay exactly the same.',
+        examples: [
+          { de: 'Ich sehe {f|die} Frau.', en: 'I see the woman.' },
+          { de: 'Ich sehe {n|das} Kind.', en: 'I see the child.' },
+          { de: 'Ich sehe **die** Kinder.', en: 'I see the children.' },
+        ],
+      },
+      {
+        title: 'Ein becomes einen',
+        body: 'Again, only with der words. Kein and mein work the same way.',
+        examples: [
+          { de: 'Ich habe {m|einen} Bruder.', en: 'I have a brother.' },
+          { de: 'Ich habe {m|keinen} Hunger.', en: 'I am not hungry.' },
+          { de: 'Er sucht {m|meinen} Schlüssel.', en: 'He is looking for my key.' },
+        ],
+      },
+      {
+        title: 'Not after sein',
+        body: 'With “to be”, nothing is done to anyone. So der stays der.',
+        examples: [
+          { de: 'Das ist {m|der} Hund.', en: 'That is the dog.' },
+          { de: 'Das ist {m|ein} Tisch.', en: 'That is a table.' },
+        ],
+      },
+      {
+        title: 'Me, you, him',
+        body: 'These change too, just like I and me in English.',
+        examples: [
+          { de: 'Er sieht **mich**.', en: 'He sees me.' },
+          { de: 'Ich liebe **dich**.', en: 'I love you.' },
+          { de: 'Wir kennen **ihn**.', en: 'We know him.' },
+        ],
+      },
+    ],
+    exercises: [
+      { id: 'den-hund', prompt: 'Ich sehe ____ Hund.', en: 'I see the dog. (der Hund)', answer: 'den', options: ['der', 'den', 'das'], why: 'The dog is being seen, so der becomes den.' },
+      { id: 'der-hund', prompt: '____ Hund schläft.', en: 'The dog is sleeping. (der Hund)', answer: 'Der', options: ['Der', 'Den'], why: 'The dog is doing it, so der stays der.' },
+      { id: 'die-frau', prompt: 'Ich sehe ____ Frau.', en: 'I see the woman. (die Frau)', answer: 'die', options: ['die', 'den', 'der'], why: 'Die never changes here. Only der does.' },
+      { id: 'das-buch', prompt: 'Sie liest ____ Buch.', en: 'She is reading the book. (das Buch)', answer: 'das', options: ['den', 'das', 'der'], why: 'Das never changes here. Only der does.' },
+      { id: 'einen-bruder', prompt: 'Ich habe ____ Bruder.', en: 'I have a brother. (der Bruder)', answer: 'einen', options: ['ein', 'eine', 'einen'], why: 'Bruder is a der word, so ein becomes einen.' },
+      { id: 'eine-schwester', prompt: 'Er hat ____ Schwester.', en: 'He has a sister. (die Schwester)', answer: 'eine', options: ['ein', 'eine', 'einen'], why: 'Schwester is a die word, so eine stays the same.' },
+      { id: 'ein-tisch', prompt: 'Das ist ____ Tisch.', en: 'That is a table. (der Tisch)', answer: 'ein', options: ['ein', 'einen'], why: 'After sein nothing changes.' },
+      { id: 'keinen-hunger', prompt: 'Ich habe ____ Hunger.', en: 'I am not hungry. (der Hunger)', answer: 'keinen', options: ['kein', 'keine', 'keinen'], why: 'Hunger is a der word, so kein becomes keinen.' },
+      { id: 'dich', prompt: 'Ich liebe ____.', en: 'I love you.', answer: 'dich', options: ['du', 'dich', 'mich'], why: 'Du becomes dich.' },
+      { id: 'ihn', prompt: 'Wir kennen ____.', en: 'We know him.', answer: 'ihn', options: ['er', 'ihn', 'ihr'], why: 'Er becomes ihn.' },
+      { id: 'type-den', prompt: 'Er kauft ____ Tisch.', en: 'He is buying the table. (der Tisch)', answer: 'den', why: 'The table is being bought, so der becomes den.' },
+      { id: 'type-einen', prompt: 'Wir haben ____ Hund.', en: 'We have a dog. (der Hund)', answer: 'einen', why: 'Hund is a der word, so ein becomes einen.' },
+      { id: 'type-ein', prompt: 'Ich habe ____ Auto.', en: 'I have a car. (das Auto)', answer: 'ein', why: 'Auto is a das word, so ein stays the same.' },
+      { id: 'type-mich', prompt: 'Sie sieht ____.', en: 'She sees me.', answer: 'mich', why: 'Ich becomes mich.' },
+      { id: 'type-der', prompt: 'Das ist ____ Schlüssel.', en: 'That is the key. (der Schlüssel)', answer: 'der', why: 'After sein nothing changes, so der.' },
+    ],
+  },
+  {
+    id: 'modal-verbs',
+    title: 'Können, müssen, möchte',
+    subtitle: 'Can, must and would like',
+    libraryWords: ['kann', 'kannst', 'können', 'muss', 'musst', 'müssen', 'möchte', 'möchtest', 'möchten'],
+    cards: [
+      {
+        title: 'Können: can',
+        body: 'Ich and er have the same form, with no ending.',
+        examples: [
+          { de: 'ich, er, sie, es **kann**', en: 'I, he, she, it can' },
+          { de: 'du **kannst**', en: 'you can' },
+          { de: 'wir, sie, Sie **können**', en: 'we, they, you (polite) can' },
+          { de: 'ihr **könnt**', en: 'you all can' },
+        ],
+      },
+      {
+        title: 'The other verb goes last',
+        body: 'It waits at the very end of the sentence, in its basic form with -en.',
+        examples: [
+          { de: 'Ich **kann** gut **kochen**.', en: 'I can cook well.' },
+          { de: '**Kannst** du mich **hören**?', en: 'Can you hear me?' },
+        ],
+      },
+      {
+        title: 'Müssen: must, have to',
+        body: 'It follows the same pattern as können.',
+        examples: [
+          { de: 'Ich **muss** heute arbeiten.', en: 'I have to work today.' },
+          { de: 'Du **musst** schlafen.', en: 'You have to sleep.' },
+          { de: 'Wir **müssen** gehen.', en: 'We have to go.' },
+        ],
+      },
+      {
+        title: 'Möchte: would like',
+        body: 'This is the polite way to ask for something. With a noun you need no second verb.',
+        examples: [
+          { de: 'Ich **möchte** einen Kaffee.', en: 'I would like a coffee.' },
+          { de: '**Möchtest** du tanzen?', en: 'Would you like to dance?' },
+          { de: 'Wir **möchten** zahlen.', en: 'We would like to pay.' },
+        ],
+      },
+      {
+        title: 'A trap: muss nicht',
+        body: 'It does not mean “must not”. It means “don’t have to”.',
+        examples: [
+          { de: 'Du **musst nicht** kommen.', en: 'You don’t have to come.' },
+        ],
+      },
+    ],
+    exercises: [
+      { id: 'ich-kann', prompt: 'Ich ____ schwimmen.', en: 'I can swim.', answer: 'kann', options: ['kann', 'kanne', 'können'], why: 'Ich goes with kann, with no ending.' },
+      { id: 'er-kann', prompt: 'Er ____ gut kochen.', en: 'He can cook well.', answer: 'kann', options: ['kannt', 'kann', 'kannst'], why: 'Er has the same form as ich: kann.' },
+      { id: 'wir-koennen', prompt: 'Wir ____ morgen kommen.', en: 'We can come tomorrow.', answer: 'können', options: ['kann', 'könnt', 'können'], why: 'Wir goes with können.' },
+      { id: 'order', prompt: 'Ich kann ____.', en: 'I can speak German.', answer: 'Deutsch sprechen', options: ['sprechen Deutsch', 'Deutsch sprechen'], why: 'The second verb goes last.' },
+      { id: 'basic-form', prompt: 'Sie muss heute ____.', en: 'She has to work today.', answer: 'arbeiten', options: ['arbeitet', 'arbeiten'], why: 'The second verb stays in its basic form.' },
+      { id: 'du-musst', prompt: 'Du ____ schlafen.', en: 'You have to sleep.', answer: 'musst', options: ['muss', 'musst', 'müssen'], why: 'Du goes with musst.' },
+      { id: 'wir-muessen', prompt: 'Wir ____ gehen.', en: 'We have to go.', answer: 'müssen', options: ['müssen', 'können', 'möchten'], why: 'Müssen means “have to”.' },
+      { id: 'moechte-kaffee', prompt: 'Ich ____ einen Kaffee, bitte.', en: 'I would like a coffee, please.', answer: 'möchte', options: ['muss', 'möchte', 'möchtest'], why: 'Ich möchte is the polite way to order.' },
+      { id: 'trap', prompt: '____', en: 'You don’t have to come.', answer: 'Du musst nicht kommen.', options: ['Du musst nicht kommen.', 'Du kannst nicht kommen.'], why: 'Muss nicht means “don’t have to”. Kannst nicht means “can’t”.' },
+      { id: 'er-moechte', prompt: 'Er ____ tanzen.', en: 'He would like to dance.', answer: 'möchte', options: ['möchtet', 'möchte', 'möchten'], why: 'Er has the same form as ich: möchte.' },
+      { id: 'type-kannst', prompt: '____ du mich hören?', en: 'Can you hear me?', answer: 'kannst', why: 'Du goes with kannst.' },
+      { id: 'type-kann', prompt: 'Anna ____ gut singen.', en: 'Anna can sing well.', answer: 'kann', why: 'Anna is “she”, so kann.' },
+      { id: 'type-muss', prompt: 'Ich ____ jetzt gehen.', en: 'I have to go now.', answer: 'muss', why: 'Ich goes with muss.' },
+      { id: 'type-moechten', prompt: 'Wir ____ zahlen.', en: 'We would like to pay.', answer: 'möchten', why: 'Wir goes with möchten.' },
+      { id: 'type-moechtest', prompt: '____ du Wasser?', en: 'Would you like water?', answer: 'möchtest', why: 'Du goes with möchtest.' },
+    ],
+  },
+  {
+    id: 'perfekt',
+    title: 'Talking about the past',
+    subtitle: 'What you did yesterday',
+    libraryWords: ['gemacht', 'gesagt', 'gesehen', 'gegessen', 'gegangen', 'gekommen', 'war', 'hatte'],
+    cards: [
+      {
+        title: 'Haben plus a past form',
+        body: 'To talk about the past, use haben and put the past form at the end.',
+        examples: [
+          { de: 'Ich **habe** Deutsch **gelernt**.', en: 'I learned German.' },
+          { de: 'Er **hat** Fußball **gespielt**.', en: 'He played football.' },
+        ],
+      },
+      {
+        title: 'Making the past form',
+        body: 'For regular verbs, take off -en. Then put ge- in front and -t at the end.',
+        examples: [
+          { de: 'machen → **ge**mach**t**', en: 'to do → done' },
+          { de: 'kaufen → **ge**kauf**t**', en: 'to buy → bought' },
+          { de: 'kochen → **ge**koch**t**', en: 'to cook → cooked' },
+        ],
+      },
+      {
+        title: 'Some end in -en',
+        body: 'These are irregular, so learn them one by one. Here are three common ones.',
+        examples: [
+          { de: 'sehen → **gesehen**', en: 'to see → seen' },
+          { de: 'essen → **gegessen**', en: 'to eat → eaten' },
+          { de: 'trinken → **getrunken**', en: 'to drink → drunk' },
+        ],
+      },
+      {
+        title: 'Going somewhere takes sein',
+        body: 'Verbs for moving from one place to another use sein instead of haben.',
+        examples: [
+          { de: 'Ich **bin** nach Hause **gegangen**.', en: 'I went home.' },
+          { de: 'Wir **sind** nach Berlin **gefahren**.', en: 'We drove to Berlin.' },
+          { de: 'Sie **ist** heute **gekommen**.', en: 'She came today.' },
+        ],
+      },
+      {
+        title: 'Was and had',
+        body: 'Sein and haben have a short past form of their own. Ich and er share it, and wir adds -en or -n.',
+        examples: [
+          { de: 'Ich **war** müde.', en: 'I was tired.' },
+          { de: 'Wir **waren** in Berlin.', en: 'We were in Berlin.' },
+          { de: 'Er **hatte** Hunger.', en: 'He was hungry.' },
+        ],
+      },
+    ],
+    exercises: [
+      { id: 'habe-gelernt', prompt: 'Ich ____ Deutsch gelernt.', en: 'I learned German.', answer: 'habe', options: ['habe', 'bin', 'hat'], why: 'Lernen uses haben, and ich goes with habe.' },
+      { id: 'gespielt', prompt: 'Er hat Fußball ____.', en: 'He played football.', answer: 'gespielt', options: ['spielt', 'gespielt', 'spielen'], why: 'The past form is ge- + spiel + -t.' },
+      { id: 'order', prompt: 'Ich habe ____.', en: 'I bought a book.', answer: 'ein Buch gekauft', options: ['gekauft ein Buch', 'ein Buch gekauft'], why: 'The past form goes last.' },
+      { id: 'bin-gegangen', prompt: 'Ich ____ nach Hause gegangen.', en: 'I went home.', answer: 'bin', options: ['habe', 'bin'], why: 'Going somewhere takes sein: ich bin.' },
+      { id: 'sind-gefahren', prompt: 'Wir ____ nach Berlin gefahren.', en: 'We drove to Berlin.', answer: 'sind', options: ['haben', 'sind'], why: 'Going somewhere takes sein: wir sind.' },
+      { id: 'gegessen', prompt: 'Wir haben Pizza ____.', en: 'We ate pizza.', answer: 'gegessen', options: ['geesst', 'gegessen', 'essen'], why: 'Essen is irregular: gegessen.' },
+      { id: 'getrunken', prompt: 'Sie hat Kaffee ____.', en: 'She drank coffee.', answer: 'getrunken', options: ['getrinkt', 'getrunken', 'trinkt'], why: 'Trinken is irregular: getrunken.' },
+      { id: 'hat-gesehen', prompt: 'Anna ____ den Film gesehen.', en: 'Anna saw the film.', answer: 'hat', options: ['ist', 'hat', 'habe'], why: 'Sehen uses haben, and Anna goes with hat.' },
+      { id: 'war', prompt: 'Ich ____ müde.', en: 'I was tired.', answer: 'war', options: ['war', 'hatte', 'bin'], why: 'Ich war means “I was”.' },
+      { id: 'hatte', prompt: 'Er ____ Hunger.', en: 'He was hungry.', answer: 'hatte', options: ['war', 'hatte', 'hat'], why: 'In German you “have” hunger, so hatte.' },
+      { id: 'type-gemacht', prompt: 'Was hast du ____?', en: 'What did you do? (machen)', answer: 'gemacht', why: 'The past form is ge- + mach + -t.' },
+      { id: 'type-gekocht', prompt: 'Paul hat ____.', en: 'Paul cooked. (kochen)', answer: 'gekocht', why: 'The past form is ge- + koch + -t.' },
+      { id: 'type-ist', prompt: 'Sie ____ heute gekommen.', en: 'She came today.', answer: 'ist', why: 'Coming takes sein, and sie (she) goes with ist.' },
+      { id: 'type-waren', prompt: 'Wir ____ in Berlin.', en: 'We were in Berlin.', answer: 'waren', why: 'Wir goes with waren.' },
+      { id: 'type-gesehen', prompt: 'Ich habe Anna ____.', en: 'I saw Anna. (sehen)', answer: 'gesehen', why: 'Sehen is irregular: gesehen.' },
     ],
   },
 ];
