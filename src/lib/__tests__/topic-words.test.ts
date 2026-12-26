@@ -1,21 +1,15 @@
 import test, { afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { coreItemInput, coreItemsToday } from '../core';
-import { SUGGESTION_COUNT, cleanTopic, freshSuggestions, parseSuggestions, suggestTopicWords } from '../topic-words';
+import { SUGGESTION_COUNT, freshSuggestions, parseSuggestions, suggestTopicWords } from '../topic-words';
 
 const entry = (word: string, extra: object = {}) => ({
-  word, gender: 'n', plural: '', pos: 'noun', translation: 'x', example: 'Das ist es.', exampleMeaning: 'That is it.', ...extra,
+  word, gender: 'n', plural: '', pos: 'noun', english: 'x', example: 'Das ist es.', exampleEnglish: 'That is it.', ...extra,
 });
 const realFetch = globalThis.fetch;
 afterEach(() => {
   globalThis.fetch = realFetch;
   delete process.env.GEMINI_API_KEY;
-});
-
-test('topics get one spelling', () => {
-  assert.equal(cleanTopic('  Football,  Fans '), 'football fans');
-  assert.equal(cleanTopic(' , '), '');
-  assert.ok(cleanTopic('a'.repeat(100)).length <= 40);
 });
 
 test('suggestions are cleaned, and broken or repeated ones dropped', () => {
@@ -26,7 +20,7 @@ test('suggestions are cleaned, and broken or repeated ones dropped', () => {
         entry('Tor'),
         entry('spielen', { gender: '', plural: 'nonsense', pos: 'verb' }),
         entry('Ball', { example: '' }),
-        entry('Fan', { translation: 'y'.repeat(200) }),
+        entry('Fan', { english: 'y'.repeat(200) }),
         null,
         'text',
       ],

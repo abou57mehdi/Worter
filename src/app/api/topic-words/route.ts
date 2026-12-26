@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { aiErrorResponse, rejectAiRequest } from '@/lib/ai-route';
-import { cleanTopic, MAX_EXCLUDED, suggestTopicWords } from '@/lib/topic-words';
+import { isTopic, MAX_EXCLUDED, suggestTopicWords } from '@/lib/topic-words';
 
 /** Writing thirty words takes the model longer than one translation. */
 export const maxDuration = 60;
@@ -13,9 +13,9 @@ export async function POST(request: Request) {
     const body = (await request.json().catch(() => null)) as
       | { topic?: unknown; exclude?: unknown }
       | null;
-    const topic = cleanTopic(typeof body?.topic === 'string' ? body.topic : '');
-    if (!topic) {
-      return NextResponse.json({ error: 'Please enter a topic.' }, { status: 400 });
+    const topic = body?.topic;
+    if (!isTopic(topic)) {
+      return NextResponse.json({ error: 'Please choose a category.' }, { status: 400 });
     }
     const exclude = (Array.isArray(body?.exclude) ? body.exclude : [])
       .filter((word): word is string => typeof word === 'string' && word.length <= 60)

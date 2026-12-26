@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { CoreWord } from '@/lib/core';
 import type { Gender } from '@/types/vocab';
 
-/** A suggested word. Refused ones are kept so they are not suggested again. */
+/** A suggested word. Early versions let the learner refuse some; those stay hidden. */
 export interface TopicWord extends CoreWord {
   refused: boolean;
 }
