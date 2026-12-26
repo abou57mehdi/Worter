@@ -11,6 +11,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
+import { CoreWordsCard } from '@/components/CoreWordsCard';
 import { useVocab } from '@/components/VocabProvider';
 import { RECENT_ITEM_LIMIT } from '@/lib/db';
 import {
@@ -19,6 +20,7 @@ import {
 } from '@/lib/translation-cache';
 import { GermanWord, NounForms } from '@/components/German';
 import { canonicalText } from '@/lib/german';
+import { isLooseCoreItem } from '@/lib/core';
 import type { Gender, ItemKind, TranslationResult } from '@/types/vocab';
 
 const MAX_LEN = 300;
@@ -360,6 +362,8 @@ export default function CapturePage() {
         )}
       </div>
 
+      <CoreWordsCard />
+
       {/* Recent items */}
       <div className="space-y-2">
         <div className="flex items-center justify-between px-1">
@@ -405,7 +409,7 @@ export default function CapturePage() {
                     </p>
                   </div>
                   <span className="shrink-0 text-[11px] text-right" style={{ color: 'var(--muted-light)' }}>
-                    {showName ? `${showName}${epLabel ? ` · ${epLabel}` : ''}` : 'Uncategorized'}
+                    {showName ? `${showName}${epLabel ? ` · ${epLabel}` : ''}` : isLooseCoreItem(item) ? 'Core words' : 'Uncategorized'}
                   </span>
                 </li>
               );
