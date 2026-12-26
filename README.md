@@ -9,7 +9,7 @@ Built with Next.js, Supabase (login and database) and Gemini (translation), host
 1. **Supabase:** create a project, open the SQL Editor and run all of [`supabase/schema.sql`](supabase/schema.sql).
 2. **Vercel:** import this repo and add the variables below for Production, then deploy.
 3. **Supabase → Authentication → URL Configuration:** set the Site URL to your Vercel address and add `https://your-app.vercel.app/auth/callback` as a redirect URL.
-4. Open the app, create your account, and install it to your home screen.
+4. **Supabase → Authentication → Users → Add user:** create your account there, because the app has no sign-up page. Turn off new sign-ups, then sign in and install the app to your home screen.
 
 | Variable | Needed | What it is |
 |---|---|---|
