@@ -22,6 +22,8 @@ export interface CoreWord {
   example: string;
   exampleMeaning: string;
   topic: string;
+  /** Suggested for a topic the learner chose, not from the built-in list. */
+  custom?: boolean;
 }
 
 const GENDERS = { der: 'm', die: 'f', das: 'n' } as const;
@@ -62,7 +64,11 @@ export function coreItemInput(word: CoreWord, known: boolean) {
     contextSentence: word.example,
     showId: null,
     episodeId: null,
-    tags: known ? [CORE_TAG, KNOWN_TAG] : [CORE_TAG],
+    tags: [
+      CORE_TAG,
+      ...(word.custom ? [`topic:${word.topic}`] : []),
+      ...(known ? [KNOWN_TAG] : []),
+    ],
     known,
   };
 }

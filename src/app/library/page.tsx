@@ -15,7 +15,7 @@ import type { Gender, ItemKind, LearnedStatus, VocabItem } from '@/types/vocab';
 
 type StatusFilter = 'all' | 'due' | LearnedStatus;
 const LIBRARY_PAGE_SIZE = 24;
-/** Core words are listed like a show of their own. */
+/** Daily words are listed like a show of their own. */
 const CORE_GROUP_ID = 'core';
 
 export default function LibraryPage() {
@@ -97,7 +97,7 @@ export default function LibraryPage() {
       const coreItems = filteredItems.filter(isLooseCoreItem);
       if (coreItems.length > 0) {
         groups.push({
-          show: { id: CORE_GROUP_ID, user_id: '', name: 'Core words', created_at: '' },
+          show: { id: CORE_GROUP_ID, user_id: '', name: 'Daily words', created_at: '' },
           episodeGroups: [],
           noEpisodeItems: coreItems,
           totalShowCount: coreItems.length,
@@ -239,7 +239,7 @@ export default function LibraryPage() {
           <select value={showFilter} onChange={(e) => { setShowFilter(e.target.value); setRequestedPage(1); }} className="border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs">
             <option value="all">Show</option>
             {shows.map((s) => (<option key={s.id} value={s.id}>{s.name}</option>))}
-            <option value={CORE_GROUP_ID}>Core words</option>
+            <option value={CORE_GROUP_ID}>Daily words</option>
             <option value="uncategorized">No show</option>
           </select>
           <select value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value as StatusFilter); setRequestedPage(1); }} className="border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs">

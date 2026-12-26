@@ -7,6 +7,7 @@ import { AppShell } from '@/components/AppShell';
 import { GermanWord } from '@/components/German';
 import { SpeakButton } from '@/components/SpeakButton';
 import { ActionBar, TopBar } from '@/components/StepLayout';
+import { useTopicWords } from '@/components/useTopicWords';
 import { useVocab } from '@/components/VocabProvider';
 import { CORE_DAILY_GOAL, coreItemInput, getCoreProgress, parseCoreWords } from '@/lib/core';
 import { CORE_TOPICS } from '@/lib/core-words';
@@ -23,14 +24,20 @@ export default function CoreWordsPage() {
 }
 
 function CoreWords() {
-  const { items, reviewStateMap, saveItem } = useVocab();
+  const { userId, items, reviewStateMap, saveItem } = useVocab();
+  const { words: topicWords, ready } = useTopicWords(userId);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [skipPause, setSkipPause] = useState(false);
 
+  // The learner's own topics come before the built-in list.
+  const words = useMemo(
+    () => [...topicWords.filter((word) => !word.refused), ...CORE_WORDS],
+    [topicWords],
+  );
   const progress = useMemo(
-    () => getCoreProgress(CORE_WORDS, items, reviewStateMap),
-    [items, reviewStateMap],
+    () => getCoreProgress(words, items, reviewStateMap),
+    [items, reviewStateMap, words],
   );
   const word = progress.next;
 
@@ -49,11 +56,14 @@ function CoreWords() {
     }
   };
 
+  // Otherwise a core word would flash up before the topic words arrive.
+  if (!ready) return null;
+
   if (progress.goalReached || !word) {
     return (
       <section className="card-3d p-6 text-center space-y-4">
         <CheckCircle2 className="h-10 w-10 text-emerald-500 mx-auto" aria-hidden="true" />
-        <h1 className="text-xl font-black">{word ? 'Done for today' : 'All core words done'}</h1>
+        <h1 className="text-xl font-black">{word ? 'Done for today' : 'All words done'}</h1>
         {progress.today.length > 0 && (
           <ul className="space-y-1">
             {progress.today.map((item) => (
@@ -65,7 +75,7 @@ function CoreWords() {
           </ul>
         )}
         <p className="text-sm text-[var(--muted)]">
-          {progress.covered} of {CORE_WORDS.length} words so far
+          {progress.covered} of {words.length} words so far
         </p>
         <div className="flex flex-wrap justify-center gap-2 pt-1">
           <Link href="/" className="btn-secondary">
@@ -75,6 +85,11 @@ function CoreWords() {
             Practise now
           </Link>
         </div>
+        {!word && (
+          <Link href="/words/topic" className="block text-sm font-bold underline">
+            Get words on a topic
+          </Link>
+        )}
       </section>
     );
   }
@@ -103,7 +118,7 @@ function CoreWords() {
     <>
       <TopBar
         exitHref="/"
-        label="Core words"
+        label="Daily words"
         value={progress.today.length}
         max={CORE_DAILY_GOAL}
       />

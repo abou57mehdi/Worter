@@ -1,0 +1,77 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type { CoreWord } from '@/lib/core';
+import type { Gender } from '@/types/vocab';
+
+/** A suggested word. Refused ones are kept so they are not suggested again. */
+export interface TopicWord extends CoreWord {
+  refused: boolean;
+}
+
+interface TopicRow {
+  key: string;
+  topic: string;
+  word: string;
+  gender: Gender;
+  plural: string;
+  pos: string;
+  translation: string;
+  example: string;
+  example_meaning: string;
+  refused: boolean;
+}
+
+const COLUMNS =
+  'key, topic, word, gender, plural, pos, translation, example, example_meaning, refused';
+
+export async function fetchTopicWords(
+  supabase: SupabaseClient,
+  userId: string,
+): Promise<TopicWord[]> {
+  const { data, error } = await supabase
+    .from('topic_words')
+    .select(COLUMNS)
+    .eq('user_id', userId)
+    .order('created_at', { ascending: true });
+  if (error) throw error;
+  return ((data ?? []) as TopicRow[]).map((row) => ({
+    key: row.key,
+    text: row.word,
+    gender: row.gender,
+    plural: row.plural,
+    type: row.word.includes(' ') ? 'phrase' : 'word',
+    pos: row.pos,
+    translation: row.translation,
+    example: row.example,
+    exampleMeaning: row.example_meaning,
+    topic: row.topic,
+    custom: true,
+    refused: row.refused,
+  }));
+}
+
+export async function insertTopicWords(
+  supabase: SupabaseClient,
+  userId: string,
+  words: TopicWord[],
+): Promise<void> {
+  const start = Date.now();
+  const rows = words.map((word, index) => ({
+    user_id: userId,
+    key: word.key,
+    topic: word.topic,
+    word: word.text,
+    gender: word.gender,
+    plural: word.plural,
+    pos: word.pos,
+    translation: word.translation,
+    example: word.example,
+    example_meaning: word.exampleMeaning,
+    refused: word.refused,
+    // One millisecond apart, so the most useful words stay first.
+    created_at: new Date(start + index).toISOString(),
+  }));
+  const { error } = await supabase
+    .from('topic_words')
+    .upsert(rows, { onConflict: 'user_id,key', ignoreDuplicates: true });
+  if (error) throw error;
+}
