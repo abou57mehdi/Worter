@@ -91,6 +91,22 @@ export default function LibraryPage() {
 
   const uncategorizedItems = useMemo(() => showFilter === 'all' || showFilter === 'uncategorized' ? filteredItems.filter((i) => !i.show_id && !i.episode_id && i.episodes_seen.length === 0) : [], [filteredItems, showFilter]);
 
+  /** Runs a change and reports a failure; true when it went through. */
+  const attempt = async (change: () => Promise<unknown>, failure: string) => {
+    setActionError(null);
+    try {
+      await change();
+      return true;
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : failure);
+      return false;
+    }
+  };
+
+  const errorNote = actionError && (
+    <p role="alert" className="rounded-xl bg-red-500/10 border border-red-500/20 px-3 py-2 text-xs text-red-600 dark:text-red-400">{actionError}</p>
+  );
+
   const handleSaveEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingItem) return;
@@ -126,7 +142,7 @@ export default function LibraryPage() {
         </button>
       </div>
 
-      {actionError && (<p className="rounded-xl bg-red-500/10 border border-red-500/20 px-3 py-2 text-xs text-red-600 dark:text-red-400">{actionError}</p>)}
+      {errorNote}
 
       {manageOpen && (
         <section className="card-3d p-4 space-y-4">
@@ -134,12 +150,12 @@ export default function LibraryPage() {
             <h2 className="text-sm font-bold">Shows & Episodes</h2>
             <button type="button" onClick={() => setManageOpen(false)} className="text-xs text-[var(--muted)] hover:text-[var(--text)]">Done</button>
           </div>
-          <form onSubmit={async (e) => { e.preventDefault(); if (!newShowName.trim()) return; await createShow(newShowName); setNewShowName(''); }} className="flex gap-2">
+          <form onSubmit={async (e) => { e.preventDefault(); if (!newShowName.trim()) return; if (await attempt(() => createShow(newShowName), 'Could not add the show. Try again.')) setNewShowName(''); }} className="flex gap-2">
             <input type="text" value={newShowName} onChange={(e) => setNewShowName(e.target.value)} placeholder="New show" className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm" />
             <button type="submit" className="rounded-xl bg-[var(--accent)] text-[var(--accent-fg)] px-3 py-2 text-xs font-semibold flex items-center gap-1 cursor-pointer"><Plus className="h-3.5 w-3.5" /> Add show</button>
           </form>
           {shows.length > 0 && (
-            <form onSubmit={async (e) => { e.preventDefault(); const targetShow = newEpShowId || shows[0]?.id; if (!targetShow || !newEpLabel.trim()) return; await createEpisode(targetShow, newEpLabel); setNewEpLabel(''); }} className="flex flex-wrap gap-2">
+            <form onSubmit={async (e) => { e.preventDefault(); const targetShow = newEpShowId || shows[0]?.id; if (!targetShow || !newEpLabel.trim()) return; if (await attempt(() => createEpisode(targetShow, newEpLabel), 'Could not add the episode. Try again.')) setNewEpLabel(''); }} className="flex flex-wrap gap-2">
               <select value={newEpShowId || shows[0]?.id || ''} onChange={(e) => setNewEpShowId(e.target.value)} className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm">
                 {shows.map((s) => (<option key={s.id} value={s.id}>{s.name}</option>))}
               </select>
@@ -268,8 +284,9 @@ export default function LibraryPage() {
 
       {renameTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <form onSubmit={async (e) => { e.preventDefault(); if (!renameTarget.value.trim()) return; if (renameTarget.kind === 'show') { await renameShow(renameTarget.id, renameTarget.value); } else { await renameEpisode(renameTarget.id, renameTarget.value); } setRenameTarget(null); }} className="w-full max-w-sm card-3d p-5 space-y-3">
+          <form onSubmit={async (e) => { e.preventDefault(); if (!renameTarget.value.trim()) return; const { kind, id, value } = renameTarget; if (await attempt(() => (kind === 'show' ? renameShow(id, value) : renameEpisode(id, value)), 'Could not rename it. Try again.')) setRenameTarget(null); }} className="w-full max-w-sm card-3d p-5 space-y-3">
             <h3 className="text-sm font-bold">Rename {renameTarget.kind === 'show' ? 'show' : 'episode'}</h3>
+            {errorNote}
             <input type="text" autoFocus value={renameTarget.value} onChange={(e) => setRenameTarget({ ...renameTarget, value: e.target.value })} className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm" />
             <div className="flex justify-end gap-2">
               <button type="button" onClick={() => setRenameTarget(null)} className="rounded-xl px-3 py-1.5 text-xs text-[var(--muted)]">Cancel</button>
@@ -283,6 +300,7 @@ export default function LibraryPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="w-full max-w-sm card-3d p-5 space-y-3">
             <h3 className="text-sm font-bold">Delete &quot;{deleteTarget.name}&quot;?</h3>
+            {errorNote}
             <p className="text-xs text-[var(--muted)]">Choose whether to keep its vocabulary items (moving them to Uncategorized) or delete them permanently.</p>
             <div className="flex flex-col gap-2 pt-1">
               <button type="button" disabled={editSaving} onClick={() => void handleDeleteConfirmed(false)} className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] py-2 text-xs font-semibold hover:border-[var(--accent)] cursor-pointer">Delete {deleteTarget.kind} & keep items</button>
@@ -300,6 +318,7 @@ export default function LibraryPage() {
               <h3 className="text-sm font-bold">Edit item</h3>
               <button type="button" onClick={() => setEditingItem(null)} className="p-1 text-[var(--muted)]"><X className="h-4 w-4" /></button>
             </div>
+            {errorNote}
             <div className="grid grid-cols-3 gap-2">
               <div className="col-span-2">
                 <label className="block text-[11px] text-[var(--muted)] mb-1">German</label>
@@ -360,7 +379,7 @@ export default function LibraryPage() {
               <input type="text" value={editingItem.tags.join(', ')} onChange={(e) => setEditingItem({ ...editingItem, tags: e.target.value.split(',').map((t) => t.trim()).filter(Boolean) })} placeholder="verb, slang, food" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm" />
             </div>
             <div className="flex items-center justify-between pt-2">
-              <button type="button" onClick={async () => { setEditSaving(true); await deleteItem(editingItem.id); setEditSaving(false); setEditingItem(null); }} className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 dark:text-red-400 hover:underline cursor-pointer"><Trash2 className="h-3.5 w-3.5" /> Delete</button>
+              <button type="button" onClick={async () => { setEditSaving(true); const deleted = await attempt(() => deleteItem(editingItem.id), 'Could not delete it. Try again.'); setEditSaving(false); if (deleted) setEditingItem(null); }} className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 dark:text-red-400 hover:underline cursor-pointer"><Trash2 className="h-3.5 w-3.5" /> Delete</button>
               <div className="flex gap-2">
                 <button type="button" onClick={() => setEditingItem(null)} className="rounded-xl px-3 py-2 text-xs text-[var(--muted)]">Cancel</button>
                 <button type="submit" disabled={editSaving} className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] text-[var(--accent-fg)] px-4 py-2 text-xs font-semibold cursor-pointer">{editSaving && <Loader2 className="h-3.5 w-3.5 animate-spin" />} Save changes</button>

@@ -89,6 +89,8 @@ export function SessionBar() {
     try {
       await setSessionContext(null, null);
       setOpen(false);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to update session.');
     } finally {
       setBusy(false);
     }
@@ -180,7 +182,7 @@ export function SessionBar() {
                     type="text"
                     value={newShowName}
                     onChange={(e) => setNewShowName(e.target.value)}
-                    placeholder="New show (e.g. La Casa de Papel)"
+                    placeholder="New show (e.g. Dark)"
                     className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
                   />
                   <button
